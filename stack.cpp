@@ -8,7 +8,6 @@ private:
     stack<string> text;
 
 public:
-
     void WriteText(string t)
     {
         text.push(t);
@@ -29,7 +28,6 @@ public:
         text.pop();
     }
 
-
     void DisplayCurrentText()
     {
         if (text.empty())
@@ -39,7 +37,6 @@ public:
         }
 
         cout << "\n===== Current Text =====" << text.top() << endl;
-
     }
 };
 
@@ -47,10 +44,7 @@ int main()
 {
     TextEditor t;
 
-    int choice;
-    string data;
-
-    do
+    while (true)
     {
         cout << "\n===== Undo Feature In Text Editor =====\n";
 
@@ -58,6 +52,8 @@ int main()
         cout << "2. Undo Last Action\n";
         cout << "3. Display Current Text\n";
         cout << "4. Exit\n";
+
+        int choice;
 
         cout << "Enter Choice :- ";
         cin >> choice;
@@ -67,12 +63,14 @@ int main()
         switch (choice)
         {
         case 1:
-
+        {
+            string data;
             cout << "Enter Text :- ";
-            getline(cin , data);
+            getline(cin, data);
 
             t.WriteText(data);
-            break;
+        }
+        break;
 
         case 2:
             t.UndoLastAction();
@@ -84,13 +82,11 @@ int main()
 
         case 4:
             cout << "Program Closed...\n";
+            return 0;
             break;
 
         default:
             cout << "Invalid Choice...\n";
         }
-
-    } while (choice != 4);
-
-    return 0;
+    }
 }

@@ -5,7 +5,7 @@ using namespace std;
 class RailwayPlate
 {
 private:
-    vector<string> v;
+   vector<string> v;
 
 public:
     void AddPlate(string p)
