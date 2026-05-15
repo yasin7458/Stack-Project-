@@ -2,6 +2,10 @@
 #include <stack>
 using namespace std;
 
+// ===============================================
+// Text Editor Using Stack
+// ===============================================
+
 class TextEditor
 {
 private:
@@ -12,14 +16,14 @@ public:
     {
         text.push(t);
 
-        cout << "Text Added Successfully...\n";
+        cout << "Text Added Successfully..." << endl;
     }
 
     void UndoLastAction()
     {
         if (text.empty())
         {
-            cout << "No Text Available To Undo...\n";
+            cout << "No Text Available To Undo..." << endl;
             return;
         }
 
@@ -32,13 +36,20 @@ public:
     {
         if (text.empty())
         {
-            cout << "No Text Available...\n";
+            cout << "No Text Available..." << endl;
             return;
         }
 
-        cout << "\n===== Current Text =====" << text.top() << endl;
+        cout << endl;
+        cout << "===== Current Text =====" << endl;
+
+        cout << text.top() << endl;
     }
 };
+
+// ===============================================
+// Main Function
+// ===============================================
 
 int main()
 {
@@ -46,12 +57,13 @@ int main()
 
     while (true)
     {
-        cout << "\n===== Undo Feature In Text Editor =====\n";
+        cout << endl;
+        cout << "===== Undo Feature In Text Editor =====" << endl;
 
-        cout << "1. Write Text\n";
-        cout << "2. Undo Last Action\n";
-        cout << "3. Display Current Text\n";
-        cout << "4. Exit\n";
+        cout << "1. Write Text" << endl;
+        cout << "2. Undo Last Action" << endl;
+        cout << "3. Display Current Text" << endl;
+        cout << "4. Exit" << endl;
 
         int choice;
 
@@ -65,28 +77,39 @@ int main()
         case 1:
         {
             string data;
+
             cout << "Enter Text :- ";
             getline(cin, data);
+
+            cout << endl;
 
             t.WriteText(data);
         }
         break;
 
         case 2:
+
+            cout << endl;
+
             t.UndoLastAction();
+
             break;
 
         case 3:
+
             t.DisplayCurrentText();
+
             break;
 
         case 4:
-            cout << "Program Closed...\n";
+
+            cout << "Program Closed..." << endl;
+
             return 0;
-            break;
 
         default:
-            cout << "Invalid Choice...\n";
+
+            cout << "Invalid Choice..." << endl;
         }
     }
 }

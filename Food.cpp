@@ -4,7 +4,9 @@
 #include <list>
 using namespace std;
 
+// ===============================================
 // 1. Using Array
+// ===============================================
 
 class ArrayOrder
 {
@@ -20,25 +22,27 @@ public:
 
     void AddOrder(string o)
     {
-        if (top == sizeof(order) / sizeof(int) - 1)
+        if (top == sizeof(order) / sizeof(order[0]) - 1)
         {
-            cout << "Order List Is Full...\n";
+            cout << "Order List Is Full..." << endl;
             return;
         }
+
         order[++top] = o;
 
-        cout << o << " Order Added...\n";
+        cout << o << " Order Added..." << endl;
     }
 
     void CancelLastOrder()
     {
         if (top == -1)
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << " Order Cancelled...\n";
+        cout << order[top] << " Order Cancelled..." << endl;
+
         top--;
     }
 
@@ -46,9 +50,10 @@ public:
     {
         if (top == -1)
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
+
         cout << "Last Order :- " << order[top] << endl;
     }
 
@@ -56,11 +61,12 @@ public:
     {
         if (top == -1)
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << "\n===== Orders Using Array =====\n";
+        cout << endl;
+        cout << "===== Orders Using Array =====" << endl;
 
         for (int i = 0; i <= top; i++)
         {
@@ -69,7 +75,9 @@ public:
     }
 };
 
+// ===============================================
 // 2. Using Vector
+// ===============================================
 
 class VectorOrder
 {
@@ -81,18 +89,18 @@ public:
     {
         order.push_back(o);
 
-        cout << " Order Added...\n";
+        cout << o << " Order Added..." << endl;
     }
 
     void CancelLastOrder()
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << order.back() << " Order Cancelled...\n";
+        cout << order.back() << " Order Cancelled..." << endl;
 
         order.pop_back();
     }
@@ -101,7 +109,7 @@ public:
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
@@ -112,11 +120,12 @@ public:
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << "\n===== Orders Using Vector =====\n";
+        cout << endl;
+        cout << "===== Orders Using Vector =====" << endl;
 
         for (string o : order)
         {
@@ -125,7 +134,9 @@ public:
     }
 };
 
+// ===============================================
 // 3. Using List STL
+// ===============================================
 
 class ListOrder
 {
@@ -137,18 +148,18 @@ public:
     {
         order.push_back(o);
 
-        cout << " Order Added...\n";
+        cout << o << " Order Added..." << endl;
     }
 
     void CancelLastOrder()
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << order.back() << " Order Cancelled...\n";
+        cout << order.back() << " Order Cancelled..." << endl;
 
         order.pop_back();
     }
@@ -157,7 +168,7 @@ public:
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
@@ -168,11 +179,12 @@ public:
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << "\n===== Orders Using List STL =====\n";
+        cout << endl;
+        cout << "===== Orders Using List STL =====" << endl;
 
         for (string o : order)
         {
@@ -181,9 +193,9 @@ public:
     }
 };
 
-
+// ===============================================
 // 4. Using Stack Library
-
+// ===============================================
 
 class StackOrder
 {
@@ -195,18 +207,18 @@ public:
     {
         order.push(o);
 
-        cout << " Order Added...\n";
+        cout << o << " Order Added..." << endl;
     }
 
     void CancelLastOrder()
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << order.top() << " Order Cancelled...\n";
+        cout << order.top() << " Order Cancelled..." << endl;
 
         order.pop();
     }
@@ -215,7 +227,7 @@ public:
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
@@ -226,14 +238,26 @@ public:
     {
         if (order.empty())
         {
-            cout << "No Orders Available...\n";
+            cout << "No Orders Available..." << endl;
             return;
         }
 
-        cout << "\n===== Orders Using Stack Library =====" << order.top() << endl;
+        cout << endl;
+        cout << "===== Orders Using Stack Library =====" << endl;
 
+        stack<string> temp = order;
+
+        while (!temp.empty())
+        {
+            cout << temp.top() << endl;
+            temp.pop();
+        }
     }
 };
+
+// ===============================================
+// Main Function
+// ===============================================
 
 int main()
 {
@@ -247,13 +271,14 @@ int main()
 
     do
     {
-        cout << "\n===== Online Food Order Processing System =====\n";
+        cout << endl;
+        cout << "===== Online Food Order Processing System =====" << endl;
 
-        cout << "1. Add Order\n";
-        cout << "2. Cancel Last Order\n";
-        cout << "3. View Last Order\n";
-        cout << "4. Display All Orders\n";
-        cout << "5. Exit\n";
+        cout << "1. Add Order" << endl;
+        cout << "2. Cancel Last Order" << endl;
+        cout << "3. View Last Order" << endl;
+        cout << "4. Display All Orders" << endl;
+        cout << "5. Exit" << endl;
 
         cout << "Enter Choice :- ";
         cin >> choice;
@@ -267,6 +292,8 @@ int main()
             cout << "Enter Food Order :- ";
             getline(cin, name);
 
+            cout << endl;
+
             a.AddOrder(name);
             v.AddOrder(name);
             l.AddOrder(name);
@@ -276,6 +303,8 @@ int main()
 
         case 2:
 
+            cout << endl;
+
             a.CancelLastOrder();
             v.CancelLastOrder();
             l.CancelLastOrder();
@@ -284,6 +313,8 @@ int main()
             break;
 
         case 3:
+
+            cout << endl;
 
             a.ViewLastOrder();
             v.ViewLastOrder();
@@ -303,12 +334,12 @@ int main()
 
         case 5:
 
-            cout << "Program Closed...\n";
+            cout << "Program Closed..." << endl;
             break;
 
         default:
 
-            cout << "Invalid Choice...\n";
+            cout << "Invalid Choice..." << endl;
         }
 
     } while (choice != 5);
