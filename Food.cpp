@@ -4,9 +4,7 @@
 #include <list>
 using namespace std;
 
-// ===============================================
 // 1. Using Array
-// ===============================================
 
 class ArrayOrder
 {
@@ -75,9 +73,7 @@ public:
     }
 };
 
-// ===============================================
 // 2. Using Vector
-// ===============================================
 
 class VectorOrder
 {
@@ -134,9 +130,7 @@ public:
     }
 };
 
-// ===============================================
 // 3. Using List STL
-// ===============================================
 
 class ListOrder
 {
@@ -193,9 +187,7 @@ public:
     }
 };
 
-// ===============================================
 // 4. Using Stack Library
-// ===============================================
 
 class StackOrder
 {
@@ -255,10 +247,6 @@ public:
     }
 };
 
-// ===============================================
-// Main Function
-// ===============================================
-
 int main()
 {
     ArrayOrder a;
@@ -266,10 +254,7 @@ int main()
     ListOrder l;
     StackOrder s;
 
-    int choice;
-    string name;
-
-    do
+    while (true)
     {
         cout << endl;
         cout << "===== Online Food Order Processing System =====" << endl;
@@ -280,6 +265,7 @@ int main()
         cout << "4. Display All Orders" << endl;
         cout << "5. Exit" << endl;
 
+        int choice;
         cout << "Enter Choice :- ";
         cin >> choice;
 
@@ -288,7 +274,9 @@ int main()
         switch (choice)
         {
         case 1:
+        {
 
+            string name;
             cout << "Enter Food Order :- ";
             getline(cin, name);
 
@@ -298,8 +286,8 @@ int main()
             v.AddOrder(name);
             l.AddOrder(name);
             s.AddOrder(name);
-
-            break;
+        }
+        break;
 
         case 2:
 
@@ -335,14 +323,11 @@ int main()
         case 5:
 
             cout << "Program Closed..." << endl;
+            return 0;
             break;
 
         default:
-
             cout << "Invalid Choice..." << endl;
         }
-
-    } while (choice != 5);
-
-    return 0;
+    }
 }
